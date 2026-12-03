@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ground3"
+version = "1.0.0"
+description = "Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.3.0",
+    "torchvision==0.18.0",
+    "transformers==4.45.0",
+    "deepspeed==0.14.4",
+    "accelerate>=1.8.1",
+    "timm",
+    "einops",
+    "numpy",
+    "safetensors",
+    "huggingface_hub",
+    "pycocotools",
+    "opencv-python",
+    "rapidfuzz",
+    "pillow",
+    "requests",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+include = ["lmmrotate*"]

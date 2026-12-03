@@ -1,0 +1,19 @@
+# Tested with python 3.10, CUDA 11.8
+torch==2.3.0
+torchvision==0.18.0
+transformers==4.45.0
+deepspeed==0.14.4
+accelerate>=1.8.1
+flash-attn==2.7.2.post1
+timm
+einops
+numpy
+safetensors
+huggingface_hub
+pycocotools
+opencv-python
+rapidfuzz
+pillow
+requests
+tqdm
+wandb
