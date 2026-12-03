@@ -117,7 +117,7 @@ Cosine selection is substantially more robust than random selection and VisionZi
 
 | | HuggingFace | ModelScope |
 |---|---|---|
-| Ground3 (final model, MA-GRPO) | [BenQing2002/Ground3](https://huggingface.co/BenQing2002/Ground3) | [benqing/Ground3](https://modelscope.cn/models/benqing/Ground3) |
+| Ground3 | [BenQing2002/Ground3](https://huggingface.co/BenQing2002/Ground3) | [benqing/Ground3](https://modelscope.cn/models/benqing/Ground3) |
 | Ground3-Train: Ground3-160K + OPT–SAR pair manifest (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | [benqing/Ground3-160K](https://modelscope.cn/datasets/benqing/Ground3-160K) |
 | Ground3-Bench (benchmark) | [BenQing2002/Ground3-Bench](https://huggingface.co/datasets/BenQing2002/Ground3-Bench) | [benqing/Ground3-Bench](https://modelscope.cn/datasets/benqing/Ground3-Bench) |
 
