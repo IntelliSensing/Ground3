@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" width="240" alt="Ground3 logo">
+<img src="assets/logo.jpg" width="240" alt="Ground3 logo">
 
 <h1>Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</h1>
 
