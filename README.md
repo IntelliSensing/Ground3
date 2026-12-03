@@ -13,17 +13,22 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 <!-- TODO: paper and arXiv links -->
 <a href="#"><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></a>
 <a href="#"><img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv" alt="arXiv"></a>
-<a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace"></a>
-<a href="https://modelscope.cn/models/benqing/Ground3"><img src="https://img.shields.io/badge/ModelScope-Model-624aff" alt="ModelScope"></a>
-<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Ground3--Train-ffc107" alt="Ground3-Train"></a>
-<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Ground3--Bench-ffc107" alt="Ground3-Bench"></a>
+<br>
+<a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace model"></a>
+<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Ground3--Train-ffc107" alt="HuggingFace Ground3-Train"></a>
+<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Ground3--Bench-ffc107" alt="HuggingFace Ground3-Bench"></a>
+<br>
+<a href="https://modelscope.cn/models/benqing/Ground3"><img src="https://img.shields.io/badge/ModelScope-Model-624aff" alt="ModelScope model"></a>
+<a href="https://modelscope.cn/datasets/benqing/Ground3-160K"><img src="https://img.shields.io/badge/ModelScope-Ground3--Train-624aff" alt="ModelScope Ground3-Train"></a>
+<a href="https://modelscope.cn/datasets/benqing/Ground3-Bench"><img src="https://img.shields.io/badge/ModelScope-Ground3--Bench-624aff" alt="ModelScope Ground3-Bench"></a>
 
 </div>
 
 ## 📢 News
 
+- **[2026.12.03]** 🔥 The Ground3 model weights, the training data (Ground3-160K and the OPT–SAR pair manifest) and Ground3-Bench are released on HuggingFace and ModelScope.
+- **[2026.12.02]** 💻 The training and evaluation code is released.
 - **[2026.12.01]** 🎉 Ground3 has been accepted to **AAAI 2027**!
-- **[2026.12.03]** 🔥 The Ground3 model weights, the training data (Ground3-160K and the OPT–SAR pairs) and Ground3-Bench are released on HuggingFace (the model is also on ModelScope), together with the training and evaluation code.
 
 ## 📖 Introduction
 
@@ -104,8 +109,8 @@ Keeping 1/16 of the reference spatial tokens matches the full-token F1 (76.9) wh
 | | HuggingFace | ModelScope |
 |---|---|---|
 | Ground3 (final model, MA-GRPO) | [BenQing2002/Ground3](https://huggingface.co/BenQing2002/Ground3) | [benqing/Ground3](https://modelscope.cn/models/benqing/Ground3) |
-| Ground3-Train: Ground3-160K + OPT–SAR pairs (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | – |
-| Ground3-Bench (benchmark) | [BenQing2002/Ground3-Bench](https://huggingface.co/datasets/BenQing2002/Ground3-Bench) | – |
+| Ground3-Train: Ground3-160K + OPT–SAR pair manifest (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | [benqing/Ground3-160K](https://modelscope.cn/datasets/benqing/Ground3-160K) |
+| Ground3-Bench (benchmark) | [BenQing2002/Ground3-Bench](https://huggingface.co/datasets/BenQing2002/Ground3-Bench) | [benqing/Ground3-Bench](https://modelscope.cn/datasets/benqing/Ground3-Bench) |
 
 ```python
 # HuggingFace
@@ -131,15 +136,31 @@ pip install -e .
 
 ## 📁 Data Preparation
 
-All scripts are run from the repository root and, by default, read data from `../datasets` and write checkpoints to `../output`. Every path can be overridden with environment variables (see the header of each script).
+All scripts are run from the repository root and, by default, read data from `../datasets` (a `datasets` folder next to this repository) and write checkpoints to `../output`. Every path can be overridden with environment variables (see the header of each script).
+
+**1. Ground3-160K and Ground3-Bench.** One command downloads the images and annotations and rewrites the image paths in the JSON files to your local folder:
+
+```shell
+python tools/download_from_hf.py     # from HuggingFace (set HTTPS_PROXY or HF_ENDPOINT if needed)
+python tools/download_from_ms.py     # or from ModelScope
+```
+
+**2. OPT–SAR pairs (Stage 2 only).** The paired images come from [M4-SAR](https://github.com/wchao0601/M4-SAR), [OpenEarthMap-SAR](https://github.com/cliffbb/OpenEarthMap-SAR), [SpaceNet6](https://spacenet.ai/sn6-challenge/) and [SpaceNet9](https://spacenet.ai/sn9-challenge/) and are not re-distributed. Download them into `../datasets/optsar/`, then run `python tools/build_opt_sar_pairs.py` to cut the SpaceNet9 scenes into patches and write the pair manifest.
+
+The resulting layout:
 
 ```
-../datasets/Ground3/
-├── Ground3-160K/Ground3-160K.json            # training set (visual + text references)
-├── Ground3-Bench/Ground3-Bench.json          # benchmark
-├── Ground3-Bench/Ground3-Bench-cocogt.json   # benchmark ground truth (COCO format)
-└── OPT-SAR-pairs/OPT-SAR-pairs.json          # paired OPT/SAR images for Stage 2
+../datasets/
+├── DIOR/  DOTA/  LEVIR/  NWPU-VHR-10/  SARDet_100K/  SODA_A/   # images of Ground3-160K / Ground3-Bench
+├── optsar/{M4-SAR, OpenEarthMap-SAR, SpaceNet6, SpaceNet9}/     # OPT–SAR images (Stage 2)
+└── Ground3/
+    ├── Ground3-160K/Ground3-160K.json            # training set (visual + text references)
+    ├── Ground3-Bench/Ground3-Bench.json          # benchmark
+    ├── Ground3-Bench/Ground3-Bench-cocogt.json   # benchmark ground truth (COCO format)
+    └── OPT-SAR-pairs/OPT-SAR-pairs.json          # OPT–SAR pair manifest
 ```
+
+See [tools/README.md](tools/README.md) for all data scripts, including the data conversion for the MLLM baselines.
 
 ## 🚀 Training
 
@@ -168,6 +189,8 @@ CKPT=<checkpoint> GPUS=0,1 bash scripts/eval_bench.sh
 MODEL_CKPT=<checkpoint> CUDA_VISIBLE_DEVICES=0 bash scripts/eval_token_compression.sh
 ```
 
+**Why 6,000 samples?** `Ground3-Bench.json` has 4,000 entries, 1,000 for each visual setting (OPT→OPT, OPT→SAR, SAR→OPT, SAR→SAR). The text settings reuse the 2,000 SAR→OPT and SAR→SAR entries with the reference image replaced by the category name, giving 1,000 TEXT→OPT and 1,000 TEXT→SAR samples (covering the six SAR categories: vehicle, ship, airplane, bridge, storage tank, harbor). In total, 4,000 visual + 2,000 text = 6,000 evaluated samples. Each sample is evaluated on its first reference category.
+
 ## 🗂️ Code Structure
 
 | file | content |
@@ -178,6 +201,7 @@ MODEL_CKPT=<checkpoint> CUDA_VISIBLE_DEVICES=0 bash scripts/eval_token_compressi
 | `lmmrotate/train_grpo.py`, `lmmrotate/dataset_grpo.py` | Stage 3 MA-GRPO |
 | `lmmrotate/inference_reference_guided.py` | inference and F1 evaluation on Ground3-Bench |
 | `lmmrotate/inference_compress_ablation.py` | Reference Token Compression |
+| `tools/` | data download, OPT–SAR pair construction, data conversion for MLLM baselines ([details](tools/README.md)) |
 
 ## 📝 Citation
 
