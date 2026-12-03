@@ -2,7 +2,9 @@
 
 <h1>Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</h1>
 
-<!-- TODO: authors and affiliations -->
+Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
+
+<!-- TODO: affiliations -->
 
 **AAAI 2027**
 
@@ -119,7 +121,7 @@ If you find Ground3 useful, please consider citing:
 ```bibtex
 @inproceedings{ground3,
   title     = {Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities},
-  author    = {TBD},
+  author    = {Yu, Ruiqing and Pan, Jiancheng and Liu, Yanxing and Wang, Jiuniu and Xu, Wenjia},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
