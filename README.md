@@ -51,22 +51,24 @@ This yields six reference–target settings: OPT→OPT, OPT→SAR, SAR→OPT, SA
 
 ### Main results on Ground3-Bench
 
-F1-score (%) on Ground3-Bench. Zero-shot MLLMs are evaluated at IoU = 0.25 to avoid floor effects; models fine-tuned on Ground3-160K are evaluated at IoU = 0.5. See the paper for within-/cross-dataset results.
+F1-score (%). Zero-shot MLLMs are evaluated at IoU = 0.25 to avoid floor effects; models trained on Ground3-160K are evaluated at IoU = 0.5. Within-/Cross-dataset: whether the reference and target come from the same optical source dataset.
 
-| Model | Params | OPT→OPT | OPT→SAR | SAR→OPT | SAR→SAR | **Visual** | TEXT→OPT | TEXT→SAR | **Text** |
-|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| *Zero-shot (IoU = 0.25)* | | | | | | | | | |
-| Qwen3-VL-32B | 32B | 17.3 | 0.1 | 1.9 | 0.1 | 16.7 | 12.3 | 0.0 | 9.1 |
-| InternVL3-78B | 78B | 4.4 | 0.3 | 3.1 | 0.4 | 4.4 | 7.1 | 1.1 | 5.5 |
-| *Fine-tuned (IoU = 0.5)* | | | | | | | | | |
-| GeoChat | 7B | 12.0 | 7.0 | 4.4 | 14.6 | 12.6 | 6.8 | 21.5 | 11.3 |
-| VHM | 7B | 30.2 | 29.2 | 2.6 | 35.5 | 30.4 | 5.4 | 27.5 | 8.6 |
-| EarthDial | 4B | 32.0 | 22.0 | 7.7 | 24.3 | 32.5 | 7.9 | 26.5 | 11.1 |
-| Qwen2.5-VL-3B | 3B | 51.4 | 24.5 | 37.4 | 55.3 | 52.2 | 43.1 | 57.6 | 44.5 |
-| Qwen3-VL-2B | 2B | 33.9 | 36.6 | 16.4 | 30.9 | 34.3 | 24.9 | 39.1 | 25.8 |
-| InternVL3.5-2B | 2B | 55.9 | 73.1 | 35.8 | 63.5 | 57.6 | 33.1 | 64.3 | 38.7 |
-| Florence-2-large | 0.78B | 66.4 | 82.1 | 56.7 | 77.8 | 67.6 | 65.3 | 78.1 | 66.1 |
-| **Ground3 (Ours)** | 0.85B | **75.7** | **82.3** | **75.2** | **82.6** | **76.9** | **74.6** | **82.5** | **75.6** |
+<table>
+<tr><th rowspan="2"><sub>Model</sub></th><th rowspan="2"><sub>Params</sub></th><th colspan="3"><sub>OPT→OPT</sub></th><th><sub>OPT→SAR</sub></th><th><sub>SAR→OPT</sub></th><th><sub>SAR→SAR</sub></th><th rowspan="2"><sub>Visual<br>Overall</sub></th><th><sub>TEXT→OPT</sub></th><th><sub>TEXT→SAR</sub></th><th rowspan="2"><sub>Text<br>Overall</sub></th></tr>
+<tr><th><sub>Within</sub></th><th><sub>Cross</sub></th><th><sub>Overall</sub></th><th><sub>Cross-modal</sub></th><th><sub>Cross-modal</sub></th><th><sub>Mixed</sub></th><th><sub>Cross-modal</sub></th><th><sub>Cross-modal</sub></th></tr>
+<tr><td colspan="12"><sub><em>Zero-shot MLLMs (IoU = 0.25)</em></sub></td></tr>
+<tr><td><sub>Qwen3-VL-32B</sub></td><td><sub>32B</sub></td><td><sub>18.2</sub></td><td><sub>10.9</sub></td><td><sub>17.3</sub></td><td><sub>0.1</sub></td><td><sub>1.9</sub></td><td><sub>0.1</sub></td><td><sub>16.7</sub></td><td><sub>12.3</sub></td><td><sub>0.0</sub></td><td><sub>9.1</sub></td></tr>
+<tr><td><sub>InternVL3-78B</sub></td><td><sub>78B</sub></td><td><sub>5.0</sub></td><td><sub>3.4</sub></td><td><sub>4.4</sub></td><td><sub>0.3</sub></td><td><sub>3.1</sub></td><td><sub>0.4</sub></td><td><sub>4.4</sub></td><td><sub>7.1</sub></td><td><sub>1.1</sub></td><td><sub>5.5</sub></td></tr>
+<tr><td colspan="12"><sub><em>Trained on Ground3-160K (IoU = 0.5)</em></sub></td></tr>
+<tr><td><sub>GeoChat</sub></td><td><sub>7B</sub></td><td><sub>12.6</sub></td><td><sub>7.4</sub></td><td><sub>12.0</sub></td><td><sub>7.0</sub></td><td><sub>4.4</sub></td><td><sub>14.6</sub></td><td><sub>12.6</sub></td><td><sub>6.8</sub></td><td><sub>21.5</sub></td><td><sub>11.3</sub></td></tr>
+<tr><td><sub>VHM</sub></td><td><sub>7B</sub></td><td><sub>32.9</sub></td><td><sub>11.2</sub></td><td><sub>30.2</sub></td><td><sub>29.2</sub></td><td><sub>2.6</sub></td><td><sub>35.5</sub></td><td><sub>30.4</sub></td><td><sub>5.4</sub></td><td><sub>27.5</sub></td><td><sub>8.6</sub></td></tr>
+<tr><td><sub>EarthDial</sub></td><td><sub>4B</sub></td><td><sub>32.4</sub></td><td><sub>19.2</sub></td><td><sub>32.0</sub></td><td><sub>22.0</sub></td><td><sub>7.7</sub></td><td><sub>24.3</sub></td><td><sub>32.5</sub></td><td><sub>7.9</sub></td><td><sub>26.5</sub></td><td><sub>11.1</sub></td></tr>
+<tr><td><sub>Qwen2.5-VL-3B</sub></td><td><sub>3B</sub></td><td><sub>53.4</sub></td><td><sub>41.7</sub></td><td><sub>51.4</sub></td><td><sub>24.5</sub></td><td><sub>37.4</sub></td><td><sub>55.3</sub></td><td><sub>52.2</sub></td><td><sub>43.1</sub></td><td><sub>57.6</sub></td><td><sub>44.5</sub></td></tr>
+<tr><td><sub>Qwen3-VL-2B</sub></td><td><sub>2B</sub></td><td><sub>32.4</sub></td><td><sub>31.0</sub></td><td><sub>33.9</sub></td><td><sub>36.6</sub></td><td><sub>16.4</sub></td><td><sub>30.9</sub></td><td><sub>34.3</sub></td><td><sub>24.9</sub></td><td><sub>39.1</sub></td><td><sub>25.8</sub></td></tr>
+<tr><td><sub>InternVL3.5-2B</sub></td><td><sub>2B</sub></td><td><sub>55.7</sub></td><td><sub>48.7</sub></td><td><sub>55.9</sub></td><td><sub>73.1</sub></td><td><sub>35.8</sub></td><td><sub>63.5</sub></td><td><sub>57.6</sub></td><td><sub>33.1</sub></td><td><sub>64.3</sub></td><td><sub>38.7</sub></td></tr>
+<tr><td><sub>Florence-2-large</sub></td><td><sub>0.78B</sub></td><td><sub>69.3</sub></td><td><sub>50.3</sub></td><td><sub>66.4</sub></td><td><sub>82.1</sub></td><td><sub>56.7</sub></td><td><sub>77.8</sub></td><td><sub>67.6</sub></td><td><sub>65.3</sub></td><td><sub>78.1</sub></td><td><sub>66.1</sub></td></tr>
+<tr><td><sub><b>Ground3 (Ours)</b></sub></td><td><sub>0.85B</sub></td><td><sub><b>76.8</b></sub></td><td><sub><b>56.6</b></sub></td><td><sub><b>75.7</b></sub></td><td><sub><b>82.3</b></sub></td><td><sub><b>75.2</b></sub></td><td><sub><b>82.6</b></sub></td><td><sub><b>76.9</b></sub></td><td><sub><b>74.6</b></sub></td><td><sub><b>82.5</b></sub></td><td><sub><b>75.6</b></sub></td></tr>
+</table>
 
 ### Ablation of the training stages
 
