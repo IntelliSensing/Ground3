@@ -13,6 +13,7 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 <!-- TODO: paper and arXiv links -->
 <a href="#"><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></a>
 <a href="#"><img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv" alt="arXiv"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-green" alt="Code License"></a>
 <br>
 <a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace model"></a>
 <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Ground3--Train-ffc107" alt="HuggingFace Ground3-Train"></a>
@@ -216,6 +217,12 @@ If you find Ground3 useful, please consider citing:
   year      = {2027}
 }
 ```
+
+## 📄 License
+
+- **Code**: [Apache-2.0](LICENSE).
+- **Model weights** and **Ground3 annotations** (Ground3-160K, Ground3-Bench, OPT–SAR pair manifest): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), since most of the source images are restricted to non-commercial use.
+- **Images**: each keeps the license of its source dataset (see the [dataset card](https://huggingface.co/datasets/BenQing2002/Ground3-Train)).
 
 ## 🙏 Acknowledgements
 
