@@ -1,7 +1,9 @@
 """Download Ground3 data from ModelScope (same content as the HuggingFace repos).
 
-    python tools/download_from_ms.py            # train + bench
-    python tools/download_from_ms.py train      # Ground3-160K + OPT-SAR pair manifest
+    python tools/download_from_ms.py            # everything: 160k + optsar + bench
+    python tools/download_from_ms.py 160k       # Ground3-160K (Stage 1 and 3)
+    python tools/download_from_ms.py optsar     # OPT-SAR pairs: manifest + images (Stage 2)
+    python tools/download_from_ms.py train      # 160k + optsar
     python tools/download_from_ms.py bench      # Ground3-Bench
     python tools/download_from_ms.py reset      # forget download progress
 
@@ -10,7 +12,7 @@ the training / evaluation scripts read from); use ``--root`` to change it:
 
     ../datasets/
     ├── DIOR/ DOTA/ LEVIR/ NWPU-VHR-10/ SARDet_100K/ SODA_A/   # images (zips are extracted here)
-    ├── optsar/                                                # OPT-SAR images, see README (not hosted)
+    ├── optsar/{M4-SAR,OpenEarthMap-SAR,SpaceNet6,SpaceNet9}/   # OPT-SAR images used in Stage 2
     └── Ground3/
         ├── Ground3-160K/Ground3-160K.json, Ground3-160K-cocogt.json
         ├── Ground3-Bench/Ground3-Bench.json, Ground3-Bench-cocogt.json
@@ -39,6 +41,8 @@ DEFAULT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__fi
 REMOTE_ROOT = "/home/yrq/data/datasets"
 
 TRAIN_ZIPS = ["DIOR", "DOTA", "NWPU-VHR-10", "LEVIR", "SODA_A", "SARDet_100K"]
+# Only the OPT/SAR images referenced by the pair manifest, in their original format (~50 GB zipped).
+OPTSAR_ZIPS = ["optsar/M4-SAR", "optsar/OpenEarthMap-SAR", "optsar/SpaceNet6", "optsar/SpaceNet9"]
 BENCH_ZIPS = ["DIOR-test", "DOTA-test", "SARDet_100K-test"]
 
 # (file in the repo, local path under <root>/Ground3)
@@ -141,7 +145,8 @@ def run(repo_id, zips, jsons, root, progress, tag):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", nargs="?", default="all", choices=["all", "train", "bench", "reset"])
+    parser.add_argument("what", nargs="?", default="all", choices=["all", "train", "160k", "optsar", "bench", "reset"],
+                        help="train = 160k + optsar")
     parser.add_argument("--root", default=DEFAULT_ROOT, help=f"data root (default: {DEFAULT_ROOT})")
     args = parser.parse_args()
 
@@ -156,8 +161,10 @@ def main():
         return
     print(f"data root: {root}")
     failed = 0
-    if args.what in ("all", "train"):
-        failed += run(TRAIN_REPO, TRAIN_ZIPS, TRAIN_JSONS + [PAIR_MANIFEST], root, progress, "train")
+    if args.what in ("all", "train", "160k"):
+        failed += run(TRAIN_REPO, TRAIN_ZIPS, TRAIN_JSONS, root, progress, "train")
+    if args.what in ("all", "train", "optsar"):
+        failed += run(TRAIN_REPO, OPTSAR_ZIPS, [PAIR_MANIFEST], root, progress, "optsar")
     if args.what in ("all", "bench"):
         failed += run(BENCH_REPO, BENCH_ZIPS, BENCH_JSONS, root, progress, "bench")
     if failed:

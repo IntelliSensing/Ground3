@@ -27,7 +27,7 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 
 ## 📢 News
 
-- **[2026.12.03]** 🔥 The code, model weights, training data (Ground3-160K and the OPT–SAR pair manifest) and Ground3-Bench are released! Weights and data are available on HuggingFace and ModelScope.
+- **[2026.12.03]** 🔥 The code, model weights, training data (Ground3-160K and the OPT–SAR pairs) and Ground3-Bench are released! Weights and data are available on HuggingFace and ModelScope.
 - **[2026.12.01]** 🎉 Ground3 has been accepted to **AAAI 2027**!
 
 ## 📖 Introduction
@@ -118,7 +118,7 @@ Cosine selection is substantially more robust than random selection and VisionZi
 | | HuggingFace | ModelScope |
 |---|---|---|
 | Ground3 | [BenQing2002/Ground3](https://huggingface.co/BenQing2002/Ground3) | [benqing/Ground3](https://modelscope.cn/models/benqing/Ground3) |
-| Ground3-Train: Ground3-160K + OPT–SAR pair manifest (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | [benqing/Ground3-160K](https://modelscope.cn/datasets/benqing/Ground3-160K) |
+| Ground3-Train: Ground3-160K + OPT–SAR pairs (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | [benqing/Ground3-160K](https://modelscope.cn/datasets/benqing/Ground3-160K) |
 | Ground3-Bench (benchmark) | [BenQing2002/Ground3-Bench](https://huggingface.co/datasets/BenQing2002/Ground3-Bench) | [benqing/Ground3-Bench](https://modelscope.cn/datasets/benqing/Ground3-Bench) |
 
 ```python
@@ -147,21 +147,21 @@ pip install -e .
 
 All scripts are run from the repository root and, by default, read data from `../datasets` (a `datasets` folder next to this repository) and write checkpoints to `../output`. Every path can be overridden with environment variables (see the header of each script).
 
-**1. Ground3-160K and Ground3-Bench.** One command downloads the images and annotations and rewrites the image paths in the JSON files to your local folder:
+One command downloads the images and annotations and rewrites the image paths in the JSON files to your local folder:
 
 ```shell
 python tools/download_from_hf.py     # from HuggingFace (set HTTPS_PROXY or HF_ENDPOINT if needed)
 python tools/download_from_ms.py     # or from ModelScope
 ```
 
-**2. OPT–SAR pairs (Stage 2 only).** The paired images come from [M4-SAR](https://github.com/wchao0601/M4-SAR), [OpenEarthMap-SAR](https://github.com/cliffbb/OpenEarthMap-SAR), [SpaceNet6](https://spacenet.ai/sn6-challenge/) and [SpaceNet9](https://spacenet.ai/sn9-challenge/) and are not re-distributed. Download them into `../datasets/optsar/`, then run `python tools/build_opt_sar_pairs.py` to cut the SpaceNet9 scenes into patches and write the pair manifest.
+Use `160k`, `optsar` or `bench` as an argument to download only one part. The OPT–SAR pairs (`optsar`, ~50 GB, Stage 2 only) contain only the 64K image pairs used by Ground3, taken from [M4-SAR](https://github.com/wchao0601/M4-SAR), [OpenEarthMap-SAR](https://github.com/cliffbb/OpenEarthMap-SAR), [SpaceNet6](https://spacenet.ai/sn6-challenge/) and [SpaceNet9](https://spacenet.ai/sn9-challenge/) in their original format; they are not the complete original datasets.
 
 The resulting layout:
 
 ```
 ../datasets/
 ├── DIOR/  DOTA/  LEVIR/  NWPU-VHR-10/  SARDet_100K/  SODA_A/   # images of Ground3-160K / Ground3-Bench
-├── optsar/{M4-SAR, OpenEarthMap-SAR, SpaceNet6, SpaceNet9}/     # OPT–SAR images (Stage 2)
+├── optsar/{M4-SAR, OpenEarthMap-SAR, SpaceNet6, SpaceNet9}/     # OPT–SAR pair images (Stage 2)
 └── Ground3/
     ├── Ground3-160K/Ground3-160K.json            # training set (visual + text references)
     ├── Ground3-Bench/Ground3-Bench.json          # benchmark

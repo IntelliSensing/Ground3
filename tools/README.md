@@ -6,13 +6,15 @@ Data preparation utilities. All scripts default to the data root `../datasets` n
 
 | Script | Purpose |
 |---|---|
-| `download_from_hf.py` | Download Ground3-Train (Ground3-160K + OPT–SAR pair manifest) and Ground3-Bench from HuggingFace, extract the image zips, and rewrite image paths in the JSON files to your local data root. Resumable. |
+| `download_from_hf.py` | Download Ground3-Train (Ground3-160K + OPT–SAR pairs) and Ground3-Bench from HuggingFace, extract the image zips, and rewrite image paths in the JSON files to your local data root. Resumable. |
 | `download_from_ms.py` | Same as above, from ModelScope. |
 
 ```shell
-python tools/download_from_hf.py            # everything (train + bench)
+python tools/download_from_hf.py            # everything: 160k + optsar + bench
+python tools/download_from_hf.py 160k       # only Ground3-160K (Stage 1 and 3)
+python tools/download_from_hf.py optsar     # only the OPT–SAR pairs (Stage 2, ~50 GB)
 python tools/download_from_hf.py bench      # only Ground3-Bench
-python tools/download_from_ms.py train --root /path/to/datasets
+python tools/download_from_ms.py train --root /path/to/datasets   # 160k + optsar from ModelScope
 ```
 
 Resulting layout:
@@ -20,7 +22,7 @@ Resulting layout:
 ```
 datasets/
 ├── DIOR/ DOTA/ LEVIR/ NWPU-VHR-10/ SARDet_100K/ SODA_A/   # images
-├── optsar/                                                # OPT–SAR images (download yourself, see below)
+├── optsar/{M4-SAR,OpenEarthMap-SAR,SpaceNet6,SpaceNet9}/   # OPT–SAR pair images
 └── Ground3/
     ├── Ground3-160K/Ground3-160K.json, Ground3-160K-cocogt.json
     ├── Ground3-Bench/Ground3-Bench.json, Ground3-Bench-cocogt.json
@@ -31,9 +33,9 @@ datasets/
 
 | Script | Purpose |
 |---|---|
-| `build_opt_sar_pairs.py` | Build `OPT-SAR-pairs.json` (64,301 paired optical/SAR images) from the four public datasets M4-SAR, OpenEarthMap-SAR, SpaceNet6 and SpaceNet9. SpaceNet9 provides whole scenes, so the script also cuts them into aligned 1024×1024 OPT/SAR patches using the official tie points. |
+| `build_opt_sar_pairs.py` | How `OPT-SAR-pairs.json` (64,301 paired optical/SAR images) was built from the four public datasets M4-SAR, OpenEarthMap-SAR, SpaceNet6 and SpaceNet9. SpaceNet9 provides whole scenes, so the script also cuts them into aligned 1024×1024 OPT/SAR patches using the official tie points. |
 
-The OPT–SAR images are not re-distributed. Download the original datasets into `datasets/optsar/{M4-SAR,OpenEarthMap-SAR,SpaceNet6,SpaceNet9}`, then run the script once. It generates the SpaceNet9 patches and writes the manifest to `datasets/Ground3/OPT-SAR-pairs/OPT-SAR-pairs.json` (the released manifest lists the same pairs, so you can compare against it):
+You do **not** need this script to train Ground3: the download scripts above already provide the manifest and the used images (only those, not the complete original datasets). It is included to document the construction and to rebuild the pairs from the original datasets, downloaded into `datasets/optsar/{M4-SAR,OpenEarthMap-SAR,SpaceNet6,SpaceNet9}`:
 
 ```shell
 python tools/build_opt_sar_pairs.py
