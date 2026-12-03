@@ -61,6 +61,7 @@ This yields six reference–target settings: OPT→OPT, OPT→SAR, SAR→OPT, SA
 
 F1-score (%). Zero-shot MLLMs are evaluated at IoU = 0.25 to avoid floor effects; models trained on Ground3-160K are evaluated at IoU = 0.5. Within dataset / Cross dataset: whether the reference and target of OPT→OPT come from the same optical dataset or from different ones. Ground3 has only 0.85B parameters (Florence-2-large: 0.78B).
 
+<div align="center">
 <table>
 <tr><th rowspan="2"><sub>Model</sub></th><th colspan="3"><sub>OPT→OPT</sub></th><th rowspan="2"><sub>OPT→<br>SAR</sub></th><th rowspan="2"><sub>SAR→<br>OPT</sub></th><th rowspan="2"><sub>SAR→<br>SAR</sub></th><th rowspan="2"><sub>Visual<br>Overall</sub></th><th rowspan="2"><sub>TEXT→<br>OPT</sub></th><th rowspan="2"><sub>TEXT→<br>SAR</sub></th><th rowspan="2"><sub>Text<br>Overall</sub></th></tr>
 <tr><th><sub>Within<br>dataset</sub></th><th><sub>Cross<br>dataset</sub></th><th><sub>Overall</sub></th></tr>
@@ -77,6 +78,7 @@ F1-score (%). Zero-shot MLLMs are evaluated at IoU = 0.25 to avoid floor effects
 <tr><td><sub>Florence-2-large</sub></td><td align="center"><sub>69.3</sub></td><td align="center"><sub>50.3</sub></td><td align="center"><sub>66.4</sub></td><td align="center"><sub>82.1</sub></td><td align="center"><sub>56.7</sub></td><td align="center"><sub>77.8</sub></td><td align="center"><sub>67.6</sub></td><td align="center"><sub>65.3</sub></td><td align="center"><sub>78.1</sub></td><td align="center"><sub>66.1</sub></td></tr>
 <tr><td><sub><b>Ground3 (Ours)</b></sub></td><td align="center"><sub><b>76.8</b></sub></td><td align="center"><sub><b>56.6</b></sub></td><td align="center"><sub><b>75.7</b></sub></td><td align="center"><sub><b>82.3</b></sub></td><td align="center"><sub><b>75.2</b></sub></td><td align="center"><sub><b>82.6</b></sub></td><td align="center"><sub><b>76.9</b></sub></td><td align="center"><sub><b>74.6</b></sub></td><td align="center"><sub><b>82.5</b></sub></td><td align="center"><sub><b>75.6</b></sub></td></tr>
 </table>
+</div>
 
 ### Ablation of the training stages
 
