@@ -23,12 +23,17 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 
 ## 📖 Introduction
 
+<p align="center"><img src="assets/teaser.svg" width="75%"></p>
+
 Ground3 studies **multimodal reference-guided grounding** in remote sensing: given a *reference* and a *target* image, the model localizes **all instances of the referenced category** in the target. The reference can be
 
 - a **visual reference**: an object marked in another image, which may be **optical (OPT)** or **SAR**, or
 - a **text reference**: a category name.
 
 This yields six reference–target settings: OPT→OPT, OPT→SAR, SAR→OPT, SAR→SAR, TEXT→OPT and TEXT→SAR.
+
+<p align="center"><img src="assets/overview.jpg" width="100%"></p>
+<p align="center"><em>Overview of the task, the datasets (Ground3-Bench and Ground3-160K) and the performance of Ground3.</em></p>
 
 **Highlights**
 
@@ -39,9 +44,56 @@ This yields six reference–target settings: OPT→OPT, OPT→SAR, SAR→OPT, SA
   3. **Modality-Aware GRPO (MA-GRPO)** optimizes box-level localization directly with a multi-instance soft-F1 reward. The reward uses IoU for OPT targets and DIoU for SAR targets.
 - **Reference Token Compression**: a training-free strategy that discards background-dominated reference tokens.
 
+<p align="center"><img src="assets/framework.svg" width="100%"></p>
+<p align="center"><em>The Ground3 framework.</em></p>
+
 ## 📊 Results
 
-On Ground3-Bench, Ground3 reaches **76.9 / 75.6** overall F1 (IoU 0.5) under visual / text references. This is **+9.3 / +9.5** points over the strongest fine-tuned baseline. Reference Token Compression cuts LLM computation by **48.4%** while matching the full-token F1. See the paper for per-setting results.
+### Main results on Ground3-Bench
+
+F1-score (%). Zero-shot MLLMs are evaluated at IoU = 0.25 to avoid floor effects; models trained on Ground3-160K are evaluated at IoU = 0.5. Within-/Cross-dataset: whether the reference and target come from the same optical source dataset.
+
+<table>
+<tr><th rowspan="2">Model</th><th rowspan="2">Params</th><th colspan="3">OPT→OPT</th><th>OPT→SAR</th><th>SAR→OPT</th><th>SAR→SAR</th><th rowspan="2">Visual<br>Overall</th><th>TEXT→OPT</th><th>TEXT→SAR</th><th rowspan="2">Text<br>Overall</th></tr>
+<tr><th>Within</th><th>Cross</th><th>Overall</th><th>Cross-modal</th><th>Cross-modal</th><th>Mixed</th><th>Cross-modal</th><th>Cross-modal</th></tr>
+<tr><td colspan="12"><em>Zero-shot MLLMs (IoU = 0.25)</em></td></tr>
+<tr><td>Qwen3-VL-32B</td><td>32B</td><td>18.2</td><td>10.9</td><td>17.3</td><td>0.1</td><td>1.9</td><td>0.1</td><td>16.7</td><td>12.3</td><td>0.0</td><td>9.1</td></tr>
+<tr><td>InternVL3-78B</td><td>78B</td><td>5.0</td><td>3.4</td><td>4.4</td><td>0.3</td><td>3.1</td><td>0.4</td><td>4.4</td><td>7.1</td><td>1.1</td><td>5.5</td></tr>
+<tr><td colspan="12"><em>Trained on Ground3-160K (IoU = 0.5)</em></td></tr>
+<tr><td>GeoChat</td><td>7B</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td>12.6</td><td>6.8</td><td>21.5</td><td>11.3</td></tr>
+<tr><td>VHM</td><td>7B</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td>30.4</td><td>5.4</td><td>27.5</td><td>8.6</td></tr>
+<tr><td>EarthDial</td><td>4B</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td>32.5</td><td>7.9</td><td>26.5</td><td>11.1</td></tr>
+<tr><td>Qwen2.5-VL-3B</td><td>3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td>52.2</td><td>43.1</td><td>57.6</td><td>44.5</td></tr>
+<tr><td>Qwen3-VL-2B</td><td>2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td>34.3</td><td>24.9</td><td>39.1</td><td>25.8</td></tr>
+<tr><td>InternVL3.5-2B</td><td>2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td>57.6</td><td>33.1</td><td>64.3</td><td>38.7</td></tr>
+<tr><td>Florence-2-large</td><td>0.78B</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td>67.6</td><td>65.3</td><td>78.1</td><td>66.1</td></tr>
+<tr><td><b>Ground3 (Ours)</b></td><td>0.85B</td><td><b>76.8</b></td><td><b>56.6</b></td><td><b>75.7</b></td><td><b>82.3</b></td><td><b>75.2</b></td><td><b>82.6</b></td><td><b>76.9</b></td><td><b>74.6</b></td><td><b>82.5</b></td><td><b>75.6</b></td></tr>
+</table>
+
+### Ablation of the training stages
+
+F1-score (%). All variants share the same Stage 1 warmup checkpoint. IoU / DIoU / MA denote the match score used in the soft-F1 reward of Stage 3.
+
+| InfoNCE | Modality Experts | IoU | DIoU | MA | Visual | Text |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | | | | | 67.6 | 66.1 |
+| ✓ | | | | | 71.2 | 65.9 |
+| | ✓ | | | | 68.6 | 58.2 |
+| ✓ | ✓ | | | | 73.6 | 66.2 |
+| ✓ | ✓ | ✓ | | | 76.3 | 75.0 |
+| ✓ | ✓ | | ✓ | | <u>76.5</u> | **76.0** |
+| ✓ | ✓ | | | ✓ | **76.9** | <u>75.6</u> |
+
+### Reference Token Compression
+
+<p align="center"><img src="assets/token_compression.svg" width="65%"></p>
+
+Keeping 1/16 of the reference spatial tokens matches the full-token F1 (76.9) while cutting LLM computation by 48.4%.
+
+### Qualitative comparison
+
+<p align="center"><img src="assets/qualitative.jpg" width="80%"></p>
+<p align="center"><em>First column: reference image with the reference object in red. Green: ground truth; yellow/cyan: predictions.</em></p>
 
 ## 🤗 Models and Datasets
 
