@@ -162,6 +162,8 @@ The resulting layout:
     └── OPT-SAR-pairs/OPT-SAR-pairs.json          # OPT–SAR pair manifest
 ```
 
+The images come from public datasets and remain under their original licenses: [DIOR](https://gcheng-nwpu.github.io/), [DOTA](https://captain-whu.github.io/DOTA/), [LEVIR](https://levir.buaa.edu.cn/datasets/index.html), [NWPU VHR-10](https://gcheng-nwpu.github.io/), [SODA-A](https://shaunyuan22.github.io/SODA/) and [SARDet-100K](https://github.com/zcablii/SARDet_100K) for Ground3-160K / Ground3-Bench; [M4-SAR](https://github.com/wchao0601/M4-SAR), [OpenEarthMap-SAR](https://github.com/cliffbb/OpenEarthMap-SAR), [SpaceNet6](https://spacenet.ai/sn6-challenge/) and [SpaceNet9](https://spacenet.ai/sn9-challenge/) for the OPT–SAR pairs. Several of them are restricted to non-commercial / academic use; see the [dataset card](https://huggingface.co/datasets/BenQing2002/Ground3-Train) for the license of each source.
+
 See [tools/README.md](tools/README.md) for all data scripts, including data preparation for the baseline MLLMs.
 
 ## 🚀 Training
