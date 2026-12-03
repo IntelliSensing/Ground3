@@ -39,18 +39,23 @@ The OPT–SAR images are not re-distributed. Download the original datasets into
 python tools/build_opt_sar_pairs.py
 ```
 
-## Training data for MLLM baselines (`mllm_baselines/`)
+## Data for the baseline MLLMs (`baseline_data_prepare/`)
 
-Only needed to fine-tune general MLLMs (e.g. Qwen2.5-VL / Qwen3-VL with [ms-swift](https://github.com/modelscope/ms-swift)) on Ground3-160K for comparison. Ground3 itself trains directly on `Ground3-160K.json`.
+These scripts are **not needed to train or evaluate Ground3**. They prepare Ground3-160K and Ground3-Bench for fine-tuning and evaluating the general MLLMs we compare against (e.g. Qwen2.5-VL / Qwen3-VL), which only accept chat-style data: images + a question + an answer. The visual reference is drawn as a red box (or point / mask) on the reference image instead of being given as coordinates.
 
 | Script | Purpose |
 |---|---|
-| `convert_to_qwen_format.py` | Convert Ground3 annotations to the Qwen grounding conversation format (target image + reference image, answer as a JSON list of `bbox2d` + `label`). Writes a Qwen2.5-VL version (pixel boxes) and a Qwen3-VL version (boxes normalized to 0–999). |
-| `prepare_reference.py` | Render the visual reference (bbox / point / mask in red) onto the reference image and build the final conversations with visual, text, or both reference modes. |
-| `prepare_bench_data.py` | Reduce Ground3-Bench to the single-reference protocol (first category only) and split out the text-reference subset (the SAR→OPT and SAR→SAR entries). |
-| `prepare_for_swift.py` | One-shot pipeline that chains the three scripts above and writes ms-swift `jsonl` files for Ground3-160K (training) and Ground3-Bench (6,000 evaluation samples). |
+| `convert_to_qwen_format.py` | Turn each Ground3 annotation into a conversation: "locate all instances of the category marked in the second image", answered with a JSON list of `bbox2d` + `label`. Writes a Qwen2.5-VL version (pixel boxes) and a Qwen3-VL version (boxes normalized to 0–999). |
+| `prepare_reference.py` | Draw the visual reference onto the reference image and save it; for text references, replace the reference image with the category name. |
+| `prepare_bench_data.py` | Apply the same evaluation protocol as `scripts/eval_bench.sh` to the benchmark: keep only the first category of each entry, and take the 2,000 SAR→OPT / SAR→SAR entries as text-reference questions (4,000 visual + 2,000 text = 6,000). |
+| `prepare_for_swift.py` | Entry point that runs the three scripts above for Ground3-160K and Ground3-Bench. |
 
 ```shell
-python tools/mllm_baselines/prepare_for_swift.py            # both
-python tools/mllm_baselines/prepare_for_swift.py --bench    # only the benchmark
+python tools/baseline_data_prepare/prepare_for_swift.py            # training and benchmark data
+python tools/baseline_data_prepare/prepare_for_swift.py --bench    # only the benchmark
 ```
+
+Outputs (next to the source JSON files):
+
+- `*-qwen3vl-reference.json`: generic ShareGPT/LLaVA-style conversations (`image` + `conversations`), usable by e.g. LLaMA-Factory or the official Qwen fine-tuning code.
+- `*-qwen3vl-reference-swift.jsonl`: the same data with the field names of [ms-swift](https://github.com/modelscope/ms-swift) (`messages` + `images`).

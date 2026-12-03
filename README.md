@@ -161,7 +161,7 @@ The resulting layout:
     └── OPT-SAR-pairs/OPT-SAR-pairs.json          # OPT–SAR pair manifest
 ```
 
-See [tools/README.md](tools/README.md) for all data scripts, including the data conversion for the MLLM baselines.
+See [tools/README.md](tools/README.md) for all data scripts, including data preparation for the baseline MLLMs.
 
 ## 🚀 Training
 
@@ -202,7 +202,7 @@ MODEL_CKPT=<checkpoint> CUDA_VISIBLE_DEVICES=0 bash scripts/eval_token_compressi
 | `lmmrotate/train_grpo.py`, `lmmrotate/dataset_grpo.py` | Stage 3 MA-GRPO |
 | `lmmrotate/inference_reference_guided.py` | inference and F1 evaluation on Ground3-Bench |
 | `lmmrotate/inference_compress_ablation.py` | Reference Token Compression |
-| `tools/` | data download, OPT–SAR pair construction, data conversion for MLLM baselines ([details](tools/README.md)) |
+| `tools/` | data download, OPT–SAR pair construction, data preparation for the baseline MLLMs ([details](tools/README.md)) |
 
 ## 📝 Citation
 
