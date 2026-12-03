@@ -134,7 +134,7 @@ model_dir = snapshot_download("benqing/Ground3")
 ## 🛠️ Installation
 
 ```shell
-git clone https://github.com/Yu-Ruiqing/Ground3.git
+git clone https://github.com/IntelliSensing/Ground3.git
 cd Ground3
 conda create -n ground3 python=3.10
 conda activate ground3
