@@ -26,8 +26,7 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 
 ## 📢 News
 
-- **[2026.12.03]** 🔥 The Ground3 model weights, the training data (Ground3-160K and the OPT–SAR pair manifest) and Ground3-Bench are released on HuggingFace and ModelScope.
-- **[2026.12.02]** 💻 The training and evaluation code is released.
+- **[2026.12.03]** 🔥 The code, model weights, training data (Ground3-160K and the OPT–SAR pair manifest) and Ground3-Bench are released! Weights and data are available on HuggingFace and ModelScope.
 - **[2026.12.01]** 🎉 Ground3 has been accepted to **AAAI 2027**!
 
 ## 📖 Introduction
