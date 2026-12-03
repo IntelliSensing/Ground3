@@ -10,18 +10,20 @@ Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
 
 **AAAI 2027**
 
-<!-- TODO: replace "#" with the real links -->
+<!-- TODO: paper and arXiv links -->
 <a href="#"><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></a>
 <a href="#"><img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv" alt="arXiv"></a>
-<a href="#"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model%20%26%20Data-ffc107" alt="HuggingFace"></a>
-<a href="#"><img src="https://img.shields.io/badge/ModelScope-Model%20%26%20Data-624aff" alt="ModelScope"></a>
+<a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace"></a>
+<a href="https://modelscope.cn/models/benqing/Ground3"><img src="https://img.shields.io/badge/ModelScope-Model-624aff" alt="ModelScope"></a>
+<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Ground3--Train-ffc107" alt="Ground3-Train"></a>
+<a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Ground3--Bench-ffc107" alt="Ground3-Bench"></a>
 
 </div>
 
 ## 📢 News
 
 - **[2026.12.01]** 🎉 Ground3 has been accepted to **AAAI 2027**!
-- **[2026.12]** The training and evaluation code is released. Models and datasets are coming soon.
+- **[2026.12.03]** 🔥 The Ground3 model weights, the training data (Ground3-160K and the OPT–SAR pairs) and Ground3-Bench are released on HuggingFace (the model is also on ModelScope), together with the training and evaluation code.
 
 ## 📖 Introduction
 
@@ -101,15 +103,24 @@ Keeping 1/16 of the reference spatial tokens matches the full-token F1 (76.9) wh
 
 | | HuggingFace | ModelScope |
 |---|---|---|
-| Ground3 (final model) | coming soon | coming soon |
-| Ground3-160K (training set) | coming soon | coming soon |
-| Ground3-Bench (benchmark) | coming soon | coming soon |
-| OPT–SAR pairs (Stage 2 alignment) | coming soon | coming soon |
+| Ground3 (final model, MA-GRPO) | [BenQing2002/Ground3](https://huggingface.co/BenQing2002/Ground3) | [benqing/Ground3](https://modelscope.cn/models/benqing/Ground3) |
+| Ground3-Train: Ground3-160K + OPT–SAR pairs (training set) | [BenQing2002/Ground3-Train](https://huggingface.co/datasets/BenQing2002/Ground3-Train) | – |
+| Ground3-Bench (benchmark) | [BenQing2002/Ground3-Bench](https://huggingface.co/datasets/BenQing2002/Ground3-Bench) | – |
+
+```python
+# HuggingFace
+from huggingface_hub import snapshot_download
+model_dir = snapshot_download("BenQing2002/Ground3")
+
+# ModelScope
+from modelscope import snapshot_download
+model_dir = snapshot_download("benqing/Ground3")
+```
 
 ## 🛠️ Installation
 
 ```shell
-git clone https://github.com/<org>/Ground3.git
+git clone https://github.com/Yu-Ruiqing/Ground3.git
 cd Ground3
 conda create -n ground3 python=3.10
 conda activate ground3
