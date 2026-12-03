@@ -4,7 +4,7 @@
 
 <h1>Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</h1>
 
-Ruiqing Yu, Jiancheng Pan, Yanxing Liu, Jiuniu Wang, Wenjia Xu
+[Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/), [Jiancheng Pan](https://jianchengpan.space), [Yanxing Liu](https://yanxingliu.github.io/), [Jiuniu Wang](https://jiuniu.ruantang.top/), [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)
 
 <!-- TODO: affiliations -->
 
