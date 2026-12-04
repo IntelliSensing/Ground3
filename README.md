@@ -2,7 +2,9 @@
 
 <img src="assets/logo.jpg" width="160" alt="Ground3 logo">
 
-<h2>Ground3: Large Multimodal Model for Grounded Detection<br>across Optical, SAR, and Text Modalities [AAAI-2027]</h2>
+<h1>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities</h1>
+
+<h3>[AAAI-2027]</h3>
 
 [Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/), [Jiancheng Pan](https://jianchengpan.space), [Yanxing Liu](https://yanxingliu.github.io/), [Jiuniu Wang](https://jiuniu.ruantang.top/), [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)
 
