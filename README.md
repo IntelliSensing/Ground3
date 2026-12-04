@@ -138,6 +138,7 @@ conda create -n ground3 python=3.10
 conda activate ground3
 pip install torch==2.3.0 torchvision==0.18.0 --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
+pip install flash-attn==2.7.2.post1 --no-build-isolation  # needs torch installed first; only used for training
 pip install -e .
 ```
 

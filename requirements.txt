@@ -4,7 +4,7 @@ torchvision==0.18.0
 transformers==4.45.0
 deepspeed==0.14.4
 accelerate>=1.8.1
-flash-attn==2.7.2.post1
+# flash-attn==2.7.2.post1: install separately with --no-build-isolation (see README)
 timm
 einops
 numpy
