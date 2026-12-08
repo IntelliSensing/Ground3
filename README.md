@@ -11,7 +11,7 @@
 <sup>3</sup>Tsinghua University&emsp;<sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.&emsp;<sup>5</sup>City University of Hong Kong<br>
 <sup>*</sup>Corresponding author
 
-<img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper">
+<a><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></a>
 <a href="https://arxiv.org/abs/2612.11050"><img src="https://img.shields.io/badge/arXiv-2612.11050-b31b1b?logo=arxiv" alt="arXiv"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-green" alt="Code License"></a>
 <br>
