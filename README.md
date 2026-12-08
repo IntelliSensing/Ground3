@@ -13,6 +13,7 @@
 
 <picture><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></picture>
 <a href="https://arxiv.org/abs/2612.11050"><img src="https://img.shields.io/badge/arXiv-2612.11050-b31b1b?logo=arxiv" alt="arXiv"></a>
+<a href="https://intellisensing.github.io/publications/ground3/"><img src="https://img.shields.io/badge/Project-Page-1f6feb" alt="Project Page"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-green" alt="Code License"></a>
 <br>
 <a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace model"></a>
