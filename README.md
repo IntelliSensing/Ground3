@@ -4,13 +4,16 @@
 
 <h1>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities<br><sub>[AAAI-2027]</sub></h1>
 
-[Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/), [Jiancheng Pan](https://jianchengpan.space), [Yanxing Liu](https://yanxingliu.github.io/), [Jiuniu Wang](https://jiuniu.ruantang.top/), [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)
+[Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/)<sup>1,2</sup>, [Jiancheng Pan](https://jianchengpan.space)<sup>3</sup>, [Yanxing Liu](https://yanxingliu.github.io/)<sup>4</sup>, [Jiuniu Wang](https://jiuniu.ruantang.top/)<sup>5</sup>, [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)<sup>1,2*</sup>
 
-<!-- TODO: affiliations -->
+<sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications<br>
+<sup>2</sup>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems<br>
+<sup>3</sup>Tsinghua University&emsp;<sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.&emsp;<sup>5</sup>City University of Hong Kong<br>
+<sup>*</sup>Corresponding author
 
-<!-- TODO: paper and arXiv links -->
+<!-- TODO: AAAI proceedings link once published -->
 <a href="#"><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></a>
-<a href="#"><img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv" alt="arXiv"></a>
+<a href="https://arxiv.org/abs/2612.11050"><img src="https://img.shields.io/badge/arXiv-2612.11050-b31b1b?logo=arxiv" alt="arXiv"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-green" alt="Code License"></a>
 <br>
 <a href="https://huggingface.co/BenQing2002/Ground3"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-ffc107" alt="HuggingFace model"></a>
@@ -25,6 +28,7 @@
 
 ## 📢 News
 
+- **[2026.12.07]** 📄 The paper (with appendix) is available on [arXiv](https://arxiv.org/abs/2612.11050).
 - **[2026.12.03]** 🔥 The code, model weights, training data (Ground3-160K and the OPT–SAR pairs) and Ground3-Bench are released! Weights and data are available on HuggingFace and ModelScope.
 - **[2026.12.01]** 🎉 Ground3 has been accepted to **AAAI 2027**!
 
