@@ -11,6 +11,11 @@
 <sup>3</sup>Tsinghua University&emsp;<sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.&emsp;<sup>5</sup>City University of Hong Kong<br>
 <sup>*</sup>Corresponding author
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/affiliations-dark.png">
+  <img src="assets/affiliations-light.png" width="386" alt="Beijing University of Posts and Telecommunications, Tsinghua University, Ant Consumer Finance, and City University of Hong Kong">
+</picture>
+
 <picture><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></picture>
 <a href="https://arxiv.org/abs/2612.11050"><img src="https://img.shields.io/badge/arXiv-2612.11050-b31b1b?logo=arxiv" alt="arXiv"></a>
 <a href="https://intellisensing.github.io/publications/ground3/"><img src="https://img.shields.io/badge/Project-Page-1f6feb" alt="Project Page"></a>
