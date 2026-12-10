@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/affiliations-dark.png">
-  <img src="assets/affiliations-light.png" width="386" alt="Beijing University of Posts and Telecommunications, Tsinghua University, Ant Consumer Finance, and City University of Hong Kong">
+  <img src="assets/affiliations-light.png" width="623" alt="Beijing University of Posts and Telecommunications, Tsinghua University, Ant Consumer Finance, and City University of Hong Kong">
 </picture>
 
 <picture><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></picture>
