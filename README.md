@@ -1,14 +1,14 @@
 <div align="center">
 
-<h1><img src="assets/owl.svg" width="96" alt="Ground3 logo"><br>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities</h1>
+<h2><img src="assets/owl.svg" width="96" alt="Ground3 logo"><br>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities [AAAI-2027]</h2>
 
 [Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/)<sup>1,2</sup>, [Jiancheng Pan](https://jianchengpan.space)<sup>3</sup>, [Yanxing Liu](https://yanxingliu.github.io/)<sup>4</sup>, [Jiuniu Wang](https://jiuniu.ruantang.top/)<sup>5</sup>, [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)<sup>1,2*</sup>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/affiliations-dark.png"><img src="assets/affiliations-light.png" width="720" alt="Beijing University of Posts and Telecommunications, Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems, Tsinghua University, Ant Consumer Finance, and City University of Hong Kong"></picture>
 
-<sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications<br>
+<sub><sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications<br>
 <sup>2</sup>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems<br>
-<sup>3</sup>Tsinghua University&emsp;<sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.&emsp;<sup>5</sup>City University of Hong Kong&emsp;<sup>*</sup>Corresponding author
+<sup>3</sup>Tsinghua University&emsp;<sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.&emsp;<sup>5</sup>City University of Hong Kong&emsp;<sup>*</sup>Corresponding author</sub>
 
 <picture><img src="https://img.shields.io/badge/Paper-AAAI%202027-blue" alt="Paper"></picture>
 <a href="https://arxiv.org/abs/2612.11050"><img src="https://img.shields.io/badge/arXiv-2612.11050-b31b1b?logo=arxiv" alt="arXiv"></a>
