@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="140" alt="Ground3 logo">
-
-<h1>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities<br><sub>[AAAI-2027]</sub></h1>
+<h1><img src="assets/logo.svg" width="140" alt="Ground3 logo"><br>Ground3: Large Multimodal Model for Grounded<br>Detection across Optical, SAR, and Text Modalities<br><sub>[AAAI-2027]</sub></h1>
 
 [Ruiqing Yu](https://intellisensing.github.io/our-team/ruiqing-yu/)<sup>1,2</sup>, [Jiancheng Pan](https://jianchengpan.space)<sup>3</sup>, [Yanxing Liu](https://yanxingliu.github.io/)<sup>4</sup>, [Jiuniu Wang](https://jiuniu.ruantang.top/)<sup>5</sup>, [Wenjia Xu](https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm)<sup>1,2*</sup><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/affiliations-dark.png"><img src="assets/affiliations-light.png" width="720" alt="Beijing University of Posts and Telecommunications, Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems, Tsinghua University, Ant Consumer Finance, and City University of Hong Kong"></picture><br>
