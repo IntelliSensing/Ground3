@@ -222,8 +222,8 @@ MODEL_CKPT=<checkpoint> CUDA_VISIBLE_DEVICES=0 bash scripts/eval_token_compressi
 If you find Ground3 useful, please consider citing:
 
 ```bibtex
-@inproceedings{ground3,
-  title     = {Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities},
+@inproceedings{yu2027ground3,
+  title     = {{Ground3}: Large Multimodal Model for Grounded Detection across Optical, {SAR}, and Text Modalities},
   author    = {Yu, Ruiqing and Pan, Jiancheng and Liu, Yanxing and Wang, Jiuniu and Xu, Wenjia},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
